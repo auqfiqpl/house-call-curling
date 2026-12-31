@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Call 冰壶对决 — Curling</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="scorebar" aria-label="记分牌">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+      <div>
+        <h1>HOUSE CALL</h1>
+        <p>冰壶对决 · CURLING</p>
+      </div>
+    </div>
+
+    <div class="score-team team-red" id="score-red">
+      <span class="team-dot"></span>
+      <span class="team-name">红队<small>RED</small></span>
+      <span class="hammer" id="hammer-red" title="后手 Hammer">后手</span>
+      <strong id="points-red">0</strong>
+    </div>
+
+    <div class="score-center">
+      <div id="end-label">第 1 局 · END 1/4</div>
+      <div id="turn-label">红队出壶</div>
+    </div>
+
+    <div class="score-team team-gold" id="score-gold">
+      <strong id="points-gold">0</strong>
+      <span class="hammer" id="hammer-gold" title="后手 Hammer">后手</span>
+      <span class="team-name">黄队<small>GOLD</small></span>
+      <span class="team-dot"></span>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="rink-wrap">
+      <canvas id="rink" width="1280" height="720" aria-label="俯视冰壶冰道"></canvas>
+      <div id="banner" class="hidden" role="status"></div>
+      <div id="autotest-results" class="hidden"></div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="shot-card">
+        <h2 id="shot-title">准备出壶</h2>
+        <p id="shot-hint">移动鼠标瞄准，按住鼠标或空格蓄力，松开出壶。</p>
+        <div class="pips-row">
+          <span class="pips-label red-text">红</span><div id="pips-red" class="pips"></div>
+        </div>
+        <div class="pips-row">
+          <span class="pips-label gold-text">黄</span><div id="pips-gold" class="pips"></div>
+        </div>
+
+        <div class="meter-head"><span>力度 POWER</span><strong id="power-value">46%</strong></div>
+        <div id="power-meter" aria-label="出壶力度"><div id="power-fill"></div><i class="tick" style="left:32%"></i><i class="tick" style="left:46%"></i><i class="tick" style="left:72%"></i></div>
+        <div class="meter-scale"><span>占位</span><span>进营</span><span>击打</span></div>
+
+        <div class="curl-row">
+          <span>旋转 CURL</span>
+          <div class="segmented" role="group" aria-label="旋转方向">
+            <button id="curl-left" type="button" title="逆时针旋转，壶向左弯 (Q)">↺ 左弯</button>
+            <button id="curl-right" type="button" title="顺时针旋转，壶向右弯 (E)">右弯 ↻</button>
+          </div>
+        </div>
+        <button id="throw-button" type="button">出壶（Enter）</button>
+        <button id="sweep-button" type="button" class="hidden">刷冰！在壶前快速晃动鼠标</button>
+      </section>
+
+      <section class="card controls-card">
+        <h2>比赛设置</h2>
+        <label>模式
+          <select id="mode-select">
+            <option value="ai" selected>人机对战（你执红）</option>
+            <option value="2p">双人轮流</option>
+          </select>
+        </label>
+        <label>局数
+          <select id="ends-select">
+            <option value="2">2 局快赛</option>
+            <option value="4" selected>4 局</option>
+            <option value="6">6 局</option>
+          </select>
+        </label>
+        <div class="button-row">
+          <button id="new-match" type="button">重新开赛</button>
+          <button id="pause-button" type="button">暂停</button>
+          <button id="sound-button" type="button">声音：开</button>
+        </div>
+      </section>
+
+      <section class="card help-card">
+        <h2>怎么玩</h2>
+        <ul>
+          <li><b>瞄准</b>：鼠标移动，或 A / D 微调方向</li>
+          <li><b>出壶</b>：按住鼠标/空格蓄力松开，或 W / S 定力度后按 Enter</li>
+          <li><b>旋转</b>：Q 左弯、E 右弯，壶越慢弯得越明显</li>
+          <li><b>刷冰</b>：壶滑行时在它前方快速晃鼠标（或按住空格），能让壶滑更远、弯得更少</li>
+          <li><b>计分</b>：每局打完，离圆心最近的一队得分，有几只壶比对方最近的壶更近就得几分</li>
+          <li><b>后手</b>：上一局没得分的一队下一局后手，最后出壶占便宜</li>
+        </ul>
+      </section>
+
+      <section class="card log-card">
+        <h2>战况</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+  <footer>原创小游戏 · 离线运行 · 键盘 + 鼠标 · 简化规则：未过前掷线或出界的壶作废</footer>
+</div>
+<script src="js/config.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
